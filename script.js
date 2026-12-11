@@ -1,7 +1,6 @@
-// HTTP Quiz JavaScript
-
-// Set the quiz time to 10 minutes.
 const totalTime = 600;
+const pointsPerQuestion = 10;
+const totalPossiblePoints = 100;
 
 let timeLeft = totalTime;
 let timerInterval;
@@ -11,7 +10,6 @@ const timerDisplay = document.getElementById("timer");
 const quizForm = document.getElementById("quizForm");
 const resultsSection = document.getElementById("results");
 
-// Start the countdown timer.
 function startTimer() {
 
     timerDisplay.textContent = "10:00";
@@ -42,11 +40,8 @@ function startTimer() {
     }, 1000);
 }
 
-// Start the timer when the page loads.
 startTimer();
 
-
-// Get the selected radio answer.
 function getRadioAnswer(questionName) {
 
     const selected = document.querySelector(
@@ -56,8 +51,6 @@ function getRadioAnswer(questionName) {
     return selected ? selected.value : "";
 }
 
-
-// Get selected checkbox answers.
 function getCheckboxAnswers(questionName) {
 
     const selected = document.querySelectorAll(
@@ -69,8 +62,6 @@ function getCheckboxAnswers(questionName) {
     });
 }
 
-
-// Check whether two answer arrays contain the same answers.
 function sameAnswers(userAnswers, correctAnswers) {
 
     if (userAnswers.length !== correctAnswers.length) {
@@ -82,8 +73,6 @@ function sameAnswers(userAnswers, correctAnswers) {
     });
 }
 
-
-// Grade the quiz.
 function gradeQuiz() {
 
     if (quizSubmitted) {
@@ -94,12 +83,14 @@ function gradeQuiz() {
 
     clearInterval(timerInterval);
 
-    let score = 0;
+    let earnedPoints = 0;
+    let correctCount = 0;
 
     const answers = [
 
         {
             question: 1,
+            points: pointsPerQuestion,
             correct: "hypertext",
             user: document.getElementById("q1").value.trim().toLowerCase(),
             correctDisplay: "HyperText",
@@ -108,6 +99,7 @@ function gradeQuiz() {
 
         {
             question: 2,
+            points: pointsPerQuestion,
             correct: "server",
             user: document.getElementById("q2").value.trim().toLowerCase(),
             correctDisplay: "Server",
@@ -116,6 +108,7 @@ function gradeQuiz() {
 
         {
             question: 3,
+            points: pointsPerQuestion,
             correct: "A",
             user: getRadioAnswer("q3"),
             correctDisplay: "Allow browsers and servers to communicate",
@@ -124,6 +117,7 @@ function gradeQuiz() {
 
         {
             question: 4,
+            points: pointsPerQuestion,
             correct: "C",
             user: getRadioAnswer("q4"),
             correctDisplay: "GET",
@@ -132,6 +126,7 @@ function gradeQuiz() {
 
         {
             question: 5,
+            points: pointsPerQuestion,
             correct: "A",
             user: getRadioAnswer("q5"),
             correctDisplay: "Multiplexing",
@@ -140,6 +135,7 @@ function gradeQuiz() {
 
         {
             question: 6,
+            points: pointsPerQuestion,
             correct: ["GET", "POST", "DELETE"],
             user: getCheckboxAnswers("q6"),
             correctDisplay: "GET, POST, and DELETE",
@@ -148,6 +144,7 @@ function gradeQuiz() {
 
         {
             question: 7,
+            points: pointsPerQuestion,
             correct: "true",
             user: getRadioAnswer("q7"),
             correctDisplay: "True",
@@ -156,6 +153,7 @@ function gradeQuiz() {
 
         {
             question: 8,
+            points: pointsPerQuestion,
             correct: "404",
             user: document.getElementById("q8").value.trim(),
             correctDisplay: "404 Not Found",
@@ -164,6 +162,7 @@ function gradeQuiz() {
 
         {
             question: 9,
+            points: pointsPerQuestion,
             correct: "false",
             user: getRadioAnswer("q9"),
             correctDisplay: "False",
@@ -172,6 +171,7 @@ function gradeQuiz() {
 
         {
             question: 10,
+            points: pointsPerQuestion,
             correct: "A",
             user: getRadioAnswer("q10"),
             correctDisplay: "It sends an HTTP response",
@@ -180,11 +180,9 @@ function gradeQuiz() {
 
     ];
 
-
     const answerResults = document.getElementById("answerResults");
 
     answerResults.innerHTML = "";
-
 
     answers.forEach(function (item) {
 
@@ -200,8 +198,11 @@ function gradeQuiz() {
 
         }
 
+        const questionPoints = isCorrect ? item.points : 0;
+
         if (isCorrect) {
-            score++;
+            correctCount++;
+            earnedPoints += questionPoints;
         }
 
         const result = document.createElement("div");
@@ -209,7 +210,7 @@ function gradeQuiz() {
         result.className = isCorrect ? "correct-answer" : "incorrect-answer";
 
         result.innerHTML = `
-            <h3>Question ${item.question}</h3>
+            <h3>Question ${item.question} (${questionPoints} / ${item.points} points)</h3>
             <p>${isCorrect ? "Correct!" : "Incorrect."}</p>
             <p><strong>Correct answer:</strong> ${item.correctDisplay}</p>
             <p>${item.explanation}</p>
@@ -219,21 +220,18 @@ function gradeQuiz() {
 
     });
 
-
-    // Calculate the time spent.
     const timeSpent = totalTime - timeLeft;
 
     const minutesSpent = Math.floor(timeSpent / 60);
     const secondsSpent = timeSpent % 60;
 
-    // Display the final score.
     document.getElementById("score").innerHTML =
-        "<h3>Your Score: " + score + " / 10</h3>";
+        "<h3>Your Score: " + earnedPoints + " / " + totalPossiblePoints +
+        " points (" + correctCount + " / 10 correct)</h3>";
 
-    // Display pass or fail.
     const passFail = document.getElementById("passFail");
 
-    if (score >= 7) {
+    if (earnedPoints >= 70) {
 
         passFail.innerHTML = "<h3 class='pass'>PASS!</h3>";
 
@@ -243,20 +241,17 @@ function gradeQuiz() {
 
     }
 
-    // Display time spent.
     document.getElementById("timeSpent").innerHTML =
         "<p>Time Spent: " +
         minutesSpent + " minute(s) and " +
         secondsSpent + " second(s)</p>";
 
-    // Display results.
     resultsSection.hidden = false;
 
     resultsSection.scrollIntoView({
         behavior: "smooth"
     });
 
-    // Prevent additional answers after submission.
     const inputs = quizForm.querySelectorAll("input");
 
     inputs.forEach(function (input) {
@@ -267,8 +262,6 @@ function gradeQuiz() {
 
 }
 
-
-// Submit the quiz.
 quizForm.addEventListener("submit", function (event) {
 
     event.preventDefault();
@@ -277,8 +270,6 @@ quizForm.addEventListener("submit", function (event) {
 
 });
 
-
-// Reset the quiz and timer.
 quizForm.addEventListener("reset", function () {
 
     clearInterval(timerInterval);
@@ -296,14 +287,12 @@ quizForm.addEventListener("reset", function () {
 
     document.getElementById("submitButton").disabled = false;
 
-    // Re-enable all questions.
     const inputs = quizForm.querySelectorAll("input");
 
     inputs.forEach(function (input) {
         input.disabled = false;
     });
 
-    // Restart the timer after the form resets.
     setTimeout(function () {
         startTimer();
     }, 100);
