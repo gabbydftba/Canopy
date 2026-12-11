@@ -1,4 +1,3 @@
-
 * {
     box-sizing: border-box;
 }
@@ -9,16 +8,20 @@ body {
     background-color: #f1eafa;
     color: #17131c;
     line-height: 1.7;
+    overflow-x: hidden;
 }
-
-/* Headings */
 
 h1, h2, h3, h4 {
     color: #4b286d;
     font-weight: 600;
 }
 
-/* Header */
+img, video, svg {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+}
 
 header {
     background: #e4d5f2;
@@ -44,15 +47,15 @@ nav {
     display: flex;
     justify-content: center;
     flex-wrap: wrap;
-    gap: 9px;
+    gap: 10px;
 }
 
 nav a {
     color: #4b286d;
     background: #fff;
     text-decoration: none;
-    font-size: 0.9rem;
-    padding: 8px 15px;
+    font-size: 0.95rem;
+    padding: 9px 16px;
     border: 1px solid #cbb5df;
     border-radius: 20px;
     transition: background 0.2s ease;
@@ -62,33 +65,12 @@ nav a:hover {
     background: #eee4f7;
 }
 
-@media (max-width: 600px) {
-    header {
-        padding: 18px 4%;
-    }
-
-    header h1 {
-        font-size: 1.65rem;
-    }
-
-    nav {
-        gap: 7px;
-    }
-
-    nav a {
-        font-size: 0.82rem;
-        padding: 7px 11px;
-    }
-}
-/* Main content */
-
 main {
+    width: 92%;
     max-width: 1000px;
     margin: 35px auto;
-    padding: 0 20px;
+    padding: 0 10px;
 }
-
-/* Introduction */
 
 .intro {
     background-color: white;
@@ -101,8 +83,6 @@ main {
     border-left: 5px solid #8054a3;
 }
 
-/* Cards */
-
 .card {
     background-color: white;
     padding: 26px;
@@ -114,9 +94,8 @@ main {
 
 .card h2 {
     color: #4b286d;
+    margin-top: 0;
 }
-
-/* Diagrams */
 
 .diagram {
     display: flex;
@@ -141,8 +120,6 @@ main {
     color: #6c4290;
 }
 
-/* Timeline */
-
 .timeline {
     border-left: 4px solid #8054a3;
     padding-left: 22px;
@@ -157,12 +134,16 @@ main {
     font-weight: bold;
 }
 
-/* Tables */
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    margin-top: 20px;
+}
 
 table {
     width: 100%;
     border-collapse: collapse;
-    margin-top: 20px;
     background-color: white;
 }
 
@@ -181,13 +162,9 @@ tr:nth-child(even) {
     background-color: #f8f5fb;
 }
 
-/* Links */
-
 a {
     color: #593477;
 }
-
-/* Buttons */
 
 button,
 input[type="submit"],
@@ -197,10 +174,12 @@ input[type="reset"],
     color: #4b286d;
     border: 1px solid #cbb5df;
     border-radius: 25px;
-    padding: 11px 22px;
+    padding: 12px 24px;
+    min-height: 44px;
     font-family: Georgia, "Times New Roman", serif;
     font-size: 1rem;
     cursor: pointer;
+    transition: background 0.2s ease;
 }
 
 button:hover,
@@ -210,19 +189,21 @@ input[type="reset"]:hover,
     background-color: #e9def3;
 }
 
-/* Form controls */
-
-input,
+input[type="text"],
+input[type="email"],
+input[type="number"],
 select,
 textarea {
+    width: 100%;
+    max-width: 100%;
+    min-height: 44px;
     font-family: Georgia, "Times New Roman", serif;
     font-size: 1rem;
     border: 1px solid #cbb5df;
     border-radius: 8px;
-    padding: 10px;
+    padding: 10px 12px;
+    margin-top: 5px;
 }
-
-/* Quiz styling */
 
 .quiz-question {
     background-color: white;
@@ -237,9 +218,28 @@ textarea {
 }
 
 .quiz-question label {
-    display: block;
-    margin: 10px 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    margin: 8px 0;
+    border-radius: 8px;
+    background-color: #faf7fd;
+    border: 1px solid #ece3f4;
     color: #17131c;
+    cursor: pointer;
+}
+
+.quiz-question label:hover {
+    background-color: #f1e7fa;
+}
+
+input[type="radio"],
+input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: #6c4290;
+    flex-shrink: 0;
 }
 
 #timer {
@@ -251,6 +251,7 @@ textarea {
     font-size: 1.2rem;
     font-weight: bold;
     margin-bottom: 20px;
+    border: 1px solid #cbb5df;
 }
 
 #results {
@@ -258,17 +259,18 @@ textarea {
     padding: 25px;
     border-radius: 14px;
     margin-top: 25px;
+    border: 1px solid #e8def0;
 }
 
 .correct {
     color: #267344;
+    font-weight: bold;
 }
 
 .incorrect {
     color: #b32635;
+    font-weight: bold;
 }
-
-/* Code examples */
 
 pre,
 .code-example {
@@ -279,8 +281,6 @@ pre,
     overflow-x: auto;
 }
 
-/* Illustration */
-
 .illustration {
     text-align: center;
     margin: 25px 0;
@@ -289,9 +289,8 @@ pre,
 .caption {
     color: #51465b;
     font-size: 0.9rem;
+    margin-top: 8px;
 }
-
-/* Footer */
 
 footer {
     background-color: #e4d5f2;
@@ -301,36 +300,100 @@ footer {
     margin-top: 45px;
 }
 
-/* Responsive design */
-
-@media screen and (max-width: 650px) {
+@media screen and (max-width: 900px) {
+    main {
+        width: 95%;
+        margin: 25px auto;
+    }
 
     header h1 {
-        font-size: 1.8rem;
+        font-size: 1.85rem;
+    }
+
+    nav {
+        gap: 8px;
     }
 
     nav a {
-        display: inline-block;
-        margin: 6px;
+        font-size: 0.9rem;
+        padding: 8px 14px;
     }
 
     .diagram {
         flex-direction: column;
+        gap: 12px;
+    }
+
+    .diagram-box {
+        width: 80%;
+    }
+
+    .arrow {
+        transform: rotate(90deg);
+    }
+}
+
+@media screen and (max-width: 600px) {
+    header {
+        padding: 18px 4%;
+    }
+
+    header h1 {
+        font-size: 1.55rem;
+    }
+
+    header p {
+        font-size: 0.9rem;
+    }
+
+    nav {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+    }
+
+    nav a {
+        font-size: 0.85rem;
+        padding: 10px 8px;
+        text-align: center;
+    }
+
+    main {
+        width: 96%;
+        padding: 0 5px;
+        margin: 18px auto;
+    }
+
+    .intro,
+    .card,
+    .quiz-question,
+    #results {
+        padding: 18px 15px;
+        border-radius: 10px;
     }
 
     .diagram-box {
         width: 100%;
     }
 
-    .arrow {
-        transform: rotate(90deg);
-    }
-
     table {
-        font-size: 14px;
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+        font-size: 0.88rem;
     }
 
     th, td {
-        padding: 8px;
+        padding: 9px 10px;
+    }
+
+    button,
+    input[type="submit"],
+    input[type="reset"],
+    .button {
+        display: block;
+        width: 100%;
+        margin-bottom: 10px;
+        text-align: center;
     }
 }
